@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Questionnaire - Caddis Cloud Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        
+        .header p {
+            color: #b8c1cc;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            color: #ff6b35;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e8eef3;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        select option {
+            background: #1a2332;
+            color: #ffffff;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+            color: #ffffff;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        ::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Site Questionnaire</h1>
+            <p>Please provide as much detailed information as possible about your site and infrastructure</p>
+        </div>
+        
+        <form id="siteQuestionnaireForm" method="POST" action="https://formspree.io/f/YOUR_FORM_ID">
+            
+            <!-- Hidden field for CC recipients -->
+            <input type="hidden" name="_cc" value="scott@caddiscloud.com,grace@caddiscloud.com">
+            
+            <!-- Hidden field to specify the reply-to field -->
+            <input type="hidden" name="_subject" value="New Site Questionnaire Submission">
+            
+            <!-- Hidden field to redirect after submission (optional) -->
+            <input type="hidden" name="_next" value="https://caddiscloud.com/thank-you">
+            
+            <!-- Contact Information Section -->
+            <div class="section">
+                <h2 class="section-title">Contact Information</h2>
+                
+                <div class="form-group">
+                    <label for="contact_name">Name *</label>
+                    <input type="text" id="contact_name" name="contact_name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact_email">Email *</label>
+                    <input type="email" id="contact_email" name="_replyto" required placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact_phone">Phone</label>
+                    <input type="text" id="contact_phone" name="contact_phone" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="company_name">Company Name</label>
+                    <input type="text" id="company_name" name="company_name" placeholder="Enter your company name">
+                </div>
+            </div>
+            
+            <!-- Local Jurisdiction Section -->
+            <div class="section">
+                <h2 class="section-title">Local Jurisdiction</h2>
+                
+                <div class="form-group">
+                    <label for="local_jurisdiction">Local Jurisdiction</label>
+                    <input type="text" id="local_jurisdiction" name="local_jurisdiction" placeholder="Enter local jurisdiction">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edc_ahj_approvals">EDC/AHJ approvals (meetings conducted with plan buy off and support)</label>
+                    <select id="edc_ahj_approvals" name="edc_ahj_approvals">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tax_incentives">Tax incentives (local/state)</label>
+                    <textarea id="tax_incentives" name="tax_incentives" placeholder="Describe available tax incentives"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="permitting_process">Permitting process (build/air/noise) - what is the permitting timeline and restrictions?</label>
+                    <textarea id="permitting_process" name="permitting_process" placeholder="Describe permitting timeline and restrictions"></textarea>
+                </div>
+            </div>
+            
+            <!-- Site Section -->
+            <div class="section">
+                <h2 class="section-title">Site</h2>
+                
+                <div class="form-group">
+                    <label for="land_entitled_zoned">Land entitled/zoned for DC development?</label>
+                    <select id="land_entitled_zoned" name="land_entitled_zoned">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="In Progress">In Progress</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address_latlong">Address or lat/long</label>
+                    <input type="text" id="address_latlong" name="address_latlong" placeholder="Enter address or coordinates">
+                </div>
+                
+                <div class="form-group">
+                    <label for="total_land">Total available land for development</label>
+                    <input type="text" id="total_land" name="total_land" placeholder="e.g., 50 acres">
+                </div>
+                
+                <div class="form-group">
+                    <label for="adjacent_property">Adjacent property available for purchase</label>
+                    <select id="adjacent_property" name="adjacent_property">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="current_zoning">Current zoning and entitlements</label>
+                    <textarea id="current_zoning" name="current_zoning" placeholder="Describe current zoning and entitlements"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="proximity_residential">Proximity to residential?</label>
+                    <input type="text" id="proximity_residential" name="proximity_residential" placeholder="e.g., 2 miles">
+                </div>
+                
+                <div class="form-group">
+                    <label for="build_noise_restrictions">Any build/noise restrictions?</label>
+                    <select id="build_noise_restrictions" name="build_noise_restrictions">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="geo_risk_survey">Land/parcel geo risk survey complete (flood/Wind/Seismic/etc.)</label>
+                    <select id="geo_risk_survey" name="geo_risk_survey">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="land_yield_study">Land yield study for structure/build complete?</label>
+                    <select id="land_yield_study" name="land_yield_study">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="road_frontage">Road frontage - ease of access for logistics</label>
+                    <textarea id="road_frontage" name="road_frontage" placeholder="Describe road access and logistics"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="proximity_rail_airport">Proximity to rail and airport</label>
+                    <input type="text" id="proximity_rail_airport" name="proximity_rail_airport" placeholder="e.g., Rail: 5 miles, Airport: 15 miles">
+                </div>
+                
+                <div class="form-group">
+                    <label for="construction_planning">Build/construction planning complete</label>
+                    <select id="construction_planning" name="construction_planning">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="delivery_timelines">Delivery timelines - approximate</label>
+                    <input type="text" id="delivery_timelines" name="delivery_timelines" placeholder="e.g., 18-24 months">
+                </div>
+                
+                <div class="form-group">
+                    <label for="master_planning">Site/Campus/Bldg. master planning complete</label>
+                    <select id="master_planning" name="master_planning">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="infrastructure_procurement">Critical infrastructure (Mechanical and Electrical) procurement plan</label>
+                    <select id="infrastructure_procurement" name="infrastructure_procurement">
+                        <option value="">Select...</option>
+                        <option value="Yes - Complete">Yes - Complete</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="easements_row">Any easements or ROW issues imposed on the site or would impact development of the site or substation?</label>
+                    <select id="easements_row" name="easements_row">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Power Section -->
+            <div class="section">
+                <h2 class="section-title">Power</h2>
+                
+                <div class="form-group">
+                    <label for="utilities_available">Utilities available and yield studies done - diverse utility feeds available?</label>
+                    <textarea id="utilities_available" name="utilities_available" placeholder="Describe utility availability and diversity"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="utility_capacity">What utility capacity can be delivered and timeline? (12, 18, 24 months)</label>
+                    <textarea id="utility_capacity" name="utility_capacity" placeholder="Specify capacity and timeline"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="utility_fuel_mix">What is the utility fuel mix - hydro/wind/solar available?</label>
+                    <textarea id="utility_fuel_mix" name="utility_fuel_mix" placeholder="Describe fuel mix and renewable options"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="load_letter_ppa">Load letter or PPA received from utility?</label>
+                    <select id="load_letter_ppa" name="load_letter_ppa">
+                        <option value="">Select...</option>
+                        <option value="Yes - Load Letter">Yes - Load Letter</option>
+                        <option value="Yes - PPA">Yes - PPA</option>
+                        <option value="Both">Both</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="substation_delivery">Substation delivery - construction schedule and procurement status</label>
+                    <textarea id="substation_delivery" name="substation_delivery" placeholder="Describe substation delivery schedule"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="substation_location">Substation on or off property</label>
+                    <select id="substation_location" name="substation_location">
+                        <option value="">Select...</option>
+                        <option value="On Property">On Property</option>
+                        <option value="Off Property">Off Property</option>
+                        <option value="To Be Determined">To Be Determined</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="substation_infrastructure">Does the substation have existing infrastructure to support a 250MW, or greater, interconnect</label>
+                    <select id="substation_infrastructure" name="substation_infrastructure">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Needs Expansion">Needs Expansion</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="infrastructure_expansion_timeline">Timeline for expansion of existing infrastructure</label>
+                    <input type="text" id="infrastructure_expansion_timeline" name="infrastructure_expansion_timeline" placeholder="e.g., 12-18 months">
+                </div>
+                
+                <div class="form-group">
+                    <label for="electrical_rates">Rates for electrical delivery from local utility (co-op, municipal?)</label>
+                    <textarea id="electrical_rates" name="electrical_rates" placeholder="Describe utility type and rates"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="owner_power_generation">Does the local utility allow owner to secure/build power generation and path through their delivery network</label>
+                    <select id="owner_power_generation" name="owner_power_generation">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="future_generating_capacity">Is there future generating capacity planned for the region, if so, what is the timing</label>
+                    <textarea id="future_generating_capacity" name="future_generating_capacity" placeholder="Describe future capacity plans"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="utility_resilience">Is the utility supply diverse and resilient. What is the architecture (ring, radial, dual feeds)</label>
+                    <textarea id="utility_resilience" name="utility_resilience" placeholder="Describe utility architecture and resilience"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="local_power_regulations">Are there any local regulations that may impact power availability and usage at the data center (curtailing, peak shaving, etc)</label>
+                    <select id="local_power_regulations" name="local_power_regulations">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Gas Section -->
+            <div class="section">
+                <h2 class="section-title">Gas</h2>
+                
+                <div class="form-group">
+                    <label for="epa_non_attainment">Is the site located in a US EPA non-attainment zone</label>
+                    <select id="epa_non_attainment" name="epa_non_attainment">
+                        <option value="">Select...</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gas_infrastructure_proximity">Proximity and sizing of the existing natural gas infrastructure (size, pressure)</label>
+                    <textarea id="gas_infrastructure_proximity" name="gas_infrastructure_proximity" placeholder="Describe gas infrastructure details"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gas_expansion_timeline">Timeline for expansion of existing natural gas infrastructure</label>
+                    <input type="text" id="gas_expansion_timeline" name="gas_expansion_timeline" placeholder="e.g., 6-12 months">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gas_rates">Rates for natural gas delivery from the local utility</label>
+                    <textarea id="gas_rates" name="gas_rates" placeholder="Describe natural gas rates"></textarea>
+                </div>
+            </div>
+            
+            <!-- Network Section -->
+            <div class="section">
+                <h2 class="section-title">Network</h2>
+                
+                <div class="form-group">
+                    <label for="network_diversity">Network available - diversity in network providers and network feeds. Fiber map available (Metro/Dark)</label>
+                    <textarea id="network_diversity" name="network_diversity" placeholder="Describe network provider diversity and fiber availability"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="carriers_row">Carriers in right of way</label>
+                    <textarea id="carriers_row" name="carriers_row" placeholder="List carriers with ROW access"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="network_proximity">Proximity to site</label>
+                    <input type="text" id="network_proximity" name="network_proximity" placeholder="e.g., 0.5 miles">
+                </div>
+            </div>
+            
+            <!-- Water/Sewer Section -->
+            <div class="section">
+                <h2 class="section-title">Water/Sewer</h2>
+                
+                <div class="form-group">
+                    <label for="water_available">Water available and planned/approved usage/restrictions?</label>
+                    <textarea id="water_available" name="water_available" placeholder="Describe water availability and restrictions"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="water_infrastructure">Proximity and delivery capacity of existing water infrastructure (size and flow rate)</label>
+                    <textarea id="water_infrastructure" name="water_infrastructure" placeholder="Describe water infrastructure capacity"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="water_expansion_timeline">Timeline for expansion of existing water infrastructure (if needed)</label>
+                    <input type="text" id="water_expansion_timeline" name="water_expansion_timeline" placeholder="e.g., 8-12 months">
+                </div>
+                
+                <div class="form-group">
+                    <label for="water_rates">Rates for water and delivery from local utility</label>
+                    <textarea id="water_rates" name="water_rates" placeholder="Describe water rates"></textarea>
+                </div>
+            </div>
+            
+            <!-- Labor Resources Section -->
+            <div class="section">
+                <h2 class="section-title">Labor Resources</h2>
+                
+                <div class="form-group">
+                    <label for="metro_proximity">Proximity to a major metro</label>
+                    <input type="text" id="metro_proximity" name="metro_proximity" placeholder="e.g., Dallas - 30 miles">
+                </div>
+                
+                <div class="form-group">
+                    <label for="critical_staffing">Availability of critical infrastructure staffing (MEP & tech)</label>
+                    <select id="critical_staffing" name="critical_staffing">
+                        <option value="">Select...</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Limited">Limited</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trade_schools">Local trade schools or community colleges to build training programs</label>
+                    <textarea id="trade_schools" name="trade_schools" placeholder="List available educational institutions"></textarea>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Questionnaire</button>
+        </form>
+    </div>
+    
+    <script>
+        // Form submission handler - works with Formspree
+        document.getElementById('siteQuestionnaireForm').addEventListener('submit', function(e) {
+            // Basic client-side validation
+            const email = document.getElementById('contact_email').value;
+            const name = document.getElementById('contact_name').value;
+            
+            if (!email || !name) {
+                e.preventDefault();
+                alert('Please fill in your name and email address.');
+                return false;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            // Form will submit normally to Formspree
+            // Formspree will handle the email delivery to all recipients
+        });
+    </script>
+</body>
+</html>
